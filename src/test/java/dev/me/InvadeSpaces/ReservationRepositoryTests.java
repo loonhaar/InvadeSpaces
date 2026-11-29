@@ -9,6 +9,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
 import dev.me.InvadeSpaces.entity.Reservation;
 import dev.me.InvadeSpaces.entity.Space;
+import dev.me.InvadeSpaces.model.ReservationStatus;
 import dev.me.InvadeSpaces.repository.ReservationRepository;
 import dev.me.InvadeSpaces.repository.SpaceRepository;
 	
@@ -29,7 +30,8 @@ public class ReservationRepositoryTests {
 			1L,
 			LocalDateTime.of(2027, 1, 26, 12, 0),
 			LocalDateTime.of(2027, 1, 26, 16, 0),
-			space
+			space,
+            ReservationStatus.PENDING
 		);
 
 		var saved = reservaitonRepository.save(reservation);
