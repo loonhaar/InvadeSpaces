@@ -23,7 +23,7 @@
 | `O5` | Zakończenie rezerwacji | `PATCH /rsvs/{id}/status?status=COMPLETED` lub `PUT` ze `status=COMPLETED` |
 | `O6` | Upływ `ALLOWED_PAYMENT_TIME` | zdarzenie systemowe (zegar) |
 
-## 1.3. Warunki (dozory) użyte w tablicy
+## 1.3. Warunki użyte w tablicy
 
 | Symbol | Warunek |
 |--------|---------|
@@ -33,8 +33,6 @@
 | `g4` | `now >= endTime` |
 
 # 2. Tablica przejść
-
-Pełna tablica: stan bieżący x operacja. `TAK` oznacza przejście dozwolone (z podanym stanem docelowym), `NIE` przejście niedozwolone, `-` brak efektu (zdarzenie nie dotyczy danego stanu).
 
 | Stan \ Operacja | `O1` utwórz | `O2` -> `PENDING` | `O3` -> `CONFIRMED` | `O4` -> `CANCELED` | `O5` -> `COMPLETED` | `O6` timeout płatności |
 |---|---|---|---|---|---|---|
@@ -53,7 +51,7 @@ Pełna tablica: stan bieżący x operacja. `TAK` oznacza przejście dozwolone (z
 | `CANCELED` | NIE (KR-2) | NIE (KR-2) | NIE (KR-1) | NIE (KR-2) |
 | `COMPLETED` | NIE (KR-3) | NIE (KR-3) | NIE (KR-3) | NIE (KR-1) |
 
-Podsumowanie: 4 pary dozwolone (+ utworzenie `BRAK -> PENDING`), 12 par niedozwolonych (4 do tego samego stanu, 8 do innego stanu).
+4 pary dozwolone (+ utworzenie `BRAK -> PENDING`), 12 par niedozwolonych (4 do tego samego stanu, 8 do innego stanu).
 
 # 3. Przejścia dozwolone
 
@@ -118,8 +116,6 @@ Notacja czasu: `now` to bieżący czas w strefie `Europe/Stockholm`.
 | TC-17 | `!g2` - okno płatności | `PENDING`, `now = createdAt + ALLOWED_PAYMENT_TIME` | `400`, stan nie przechodzi do `CONFIRMED` |
 
 # 6. Przypadki testowe - przejścia niedozwolone
-
-Dla każdej klasy co najmniej jeden reprezentant; klasy KR-1 - KR-3 warto pokryć w całości testem parametryzowanym (`@ParameterizedTest` + `@MethodSource`), ponieważ zawierają tylko 10 par.
 
 | ID | Klasa | Stan wstępny | Operacja | Oczekiwany wynik | Stan po operacji |
 |----|-------|--------------|----------|------------------|------------------|
